@@ -21,15 +21,14 @@ jobs:
     - name: Setup Cordova
       run: npm install -g cordova
 
-    - name: Create App
+    - name: Create Cordova Project
       run: |
-        cordova create myApp com.example.app "My App"
-        rm -rf myApp/www/*
-        cp -r . myApp/www/
+        cordova create myApp com.satkhirarentacar.app "SatkhiraRentACar"
+        rsync -av --exclude='myApp' --exclude='.git' --exclude='.github' ./ myApp/www/
         cd myApp
         cordova platform add android
 
-    - name: Build APK
+    - name: Build Android APK
       run: |
         cd myApp
         cordova build android --debug
@@ -37,5 +36,5 @@ jobs:
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
-        name: web-app-apk
+        name: satkhira-rent-a-car-apk
         path: myApp/platforms/android/app/build/outputs/apk/debug/app-debug.apk
